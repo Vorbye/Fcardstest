@@ -7,6 +7,34 @@
 <title>Fantasia Randomizer</title>
 
 <style>
+  .dice-box{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.dice-btn{
+  padding:14px 26px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ff7a18,#ffb347);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dice-btn:hover{
+  transform:scale(1.05);
+}
+
+#diceResult{
+  margin-top:15px;
+  font-size:48px;
+  font-weight:bold;
+  color:#ffd166;
+  text-shadow:0 0 15px rgba(255,209,102,0.7);
+}
 * { box-sizing: border-box; }
 
 html, body {
@@ -162,7 +190,10 @@ textarea {
   <a href="https://fantasiacards.de" target="_blank" class="link-btn">🃏 FantasiaCards</a>
   <a href="https://fantasiasports.de" target="_blank" class="link-btn">⚽ FantasiaSports</a>
 </div>
-
+<div class="dice-box">
+  <button class="dice-btn" onclick="rollDice()">🎲 Zahl würfeln</button>
+  <div id="diceResult">?</div>
+</div>
 <div class="wrapper">
 
 <button class="top-btn" onclick="generateBoth()">🎲 Beide Listen mischen</button>
@@ -225,6 +256,10 @@ textarea {
 </div>
 
 <script>
+  function rollDice(){
+  let number = Math.floor(Math.random() * 10) + 1;
+  document.getElementById("diceResult").textContent = number;
+}
 let shuffleCount={1:0,2:0};
 
 async function shuffle(arr){
