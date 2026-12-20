@@ -18,7 +18,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
-.terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}\n#details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#72ff8b;opacity:.62;text-shadow:0 0 7px #72ff8b66}\n#clock{font-variant-numeric:tabular-nums}\n#secretMessage{min-height:13px;opacity:0;transition:opacity .6s ease;color:#72ff8b}\n#secretMessage.visible{opacity:.85}\n#eyeCursor.scan svg{animation:eyeScan .65s ease-out}\n@keyframes eyeScan{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(2.4) drop-shadow(0 0 8px #72ff8b);transform:scale(1.18)}100%{filter:brightness(1);transform:scale(1)}}
 .screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;display:grid;place-items:center}
 .screen:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:5;pointer-events:none}
 #terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;white-space:nowrap;position:relative;z-index:1}
@@ -46,9 +46,9 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 <g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
 </svg>
 </div>
-<main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div></div></main>
+<main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
 <script>
-const typed=document.getElementById("typed");
+const typed=document.getElementById("typed");\nconst clock=document.getElementById("clock");\nconst secretMessage=document.getElementById("secretMessage");\nfunction updateClock(){clock.textContent=new Date().toLocaleTimeString("de-DE",{hour12:false})}\nupdateClock();setInterval(updateClock,1000);\nconst messages=["SYSTEM ONLINE","SIGNAL STABLE","CONNECTION ESTABLISHED","WHO IS WATCHING?","YOU FOUND THE SIGNAL"];\nfunction showSecretMessage(){\n const message=messages[Math.floor(Math.random()*messages.length)];\n secretMessage.classList.remove("visible");\n setTimeout(()=>{secretMessage.textContent=message;secretMessage.classList.add("visible")},650);\n setTimeout(()=>secretMessage.classList.remove("visible"),5200);\n setTimeout(showSecretMessage,26000+Math.random()*22000);\n}\nsetTimeout(showSecretMessage,12000);
 const visitorCounter=document.getElementById("visitorCounter");
 const visitorCount=document.getElementById("visitorCount");
 const counterBase="https://countapi.mileshilliard.com/api/v1";
@@ -101,7 +101,7 @@ document.addEventListener("mousemove",e=>{
  eye.style.setProperty("--py",(dy*2.5)+"px");
 });
 function blinkEye(){eye.classList.add("blink");setTimeout(()=>eye.classList.remove("blink"),150);setTimeout(blinkEye,2200+Math.random()*3800)}
-setTimeout(blinkEye,2600);
+setTimeout(blinkEye,2600);\nfunction scanEye(){eye.classList.add("scan");setTimeout(()=>eye.classList.remove("scan"),700);setTimeout(scanEye,9000+Math.random()*9000)}\nif(!reduced)setTimeout(scanEye,5000);
 </script>
 </body>
 </html>
