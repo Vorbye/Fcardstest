@@ -17,6 +17,11 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor svg{width:100%;height:100%;overflow:visible}
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
+#moonOrb{position:fixed;z-index:0;left:calc(50% - 360px);top:calc(50% - 210px);width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#f0d9ff 0,#c58aff 34%,#8d4fc2 68%,#542b78 100%);box-shadow:0 0 24px #c58aff66,0 0 75px #a855f733;opacity:.34;animation:moonFloat 9s ease-in-out infinite}
+#moonOrb:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;left:30px;top:-12px;background:var(--bg);box-shadow:-8px 8px 24px #08051066}
+@keyframes moonFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-22px)}}
+#eyeCursor .pupil{transition:transform .35s ease}
+#eyeCursor.gaze .pupil{transition:transform .18s ease}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
 .terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
 #details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#c58aff;opacity:.62;text-shadow:0 0 7px #c58aff66}
@@ -35,7 +40,7 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 #visitorCounter.offline .status-dot{background:#795b91;box-shadow:none;animation:none}
 @keyframes counterPulse{0%,100%{opacity:1}50%{opacity:.35}}
 #typed{display:inline-block}
-#cursor{display:inline-block;margin-left:.06em;animation:cursorBlink .85s steps(1,end) infinite;text-shadow:0 0 10px var(--green)}
+#cursor{display:inline-block;margin-left:.06em;animation:cursorBlink .85s steps(1,end) infinite;text-shadow:0 0 10px var(--purple)}
 @keyframes cursorBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
 #terminalLine.glitch{animation:distort .15s steps(2) 2}
 @keyframes distort{0%{transform:translate(0);clip-path:inset(0)}25%{transform:translate(5px,-2px);clip-path:inset(15% 0 65%)}50%{transform:translate(-4px,1px);clip-path:inset(55% 0 20%)}75%{transform:translate(2px,0);clip-path:inset(30% 0 45%)}100%{transform:translate(0);clip-path:inset(0)}}
@@ -59,7 +64,7 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </svg>
 </div>
 <div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
-<main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
+<div id="moonOrb" aria-hidden="true"></div><main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
 <script>
 const typed=document.getElementById("typed");
 const bootScreen=document.getElementById("bootScreen");
@@ -141,15 +146,28 @@ async function typeLoop(){
 }
 typeLoop();
 const eye=document.getElementById("eyeCursor");
+let gazeUntil=0;
 document.addEventListener("mousemove",e=>{
  eye.style.left=e.clientX+"px";eye.style.top=e.clientY+"px";
- const dx=(e.clientX-window.innerWidth/2)/window.innerWidth;
- const dy=(e.clientY-window.innerHeight/2)/window.innerHeight;
- eye.style.setProperty("--px",(dx*3.5)+"px");
- eye.style.setProperty("--py",(dy*2.5)+"px");
+ if(Date.now()>gazeUntil){
+  const dx=(e.clientX-window.innerWidth/2)/window.innerWidth;
+  const dy=(e.clientY-window.innerHeight/2)/window.innerHeight;
+  eye.style.setProperty("--px",(dx*3.5)+"px");
+  eye.style.setProperty("--py",(dy*2.5)+"px");
+ }
 });
 function blinkEye(){eye.classList.add("blink");setTimeout(()=>eye.classList.remove("blink"),150);setTimeout(blinkEye,2200+Math.random()*3800)}
 setTimeout(blinkEye,2600);
+function glanceAway(){
+ if(!reduced){
+  gazeUntil=Date.now()+950;eye.classList.add("gaze");
+  eye.style.setProperty("--px",(Math.random()<.5?-1:1)*5+"px");
+  eye.style.setProperty("--py",(Math.random()-.5)*4+"px");
+  setTimeout(()=>eye.classList.remove("gaze"),950);
+ }
+ setTimeout(glanceAway,12000+Math.random()*16000);
+}
+if(!reduced)setTimeout(glanceAway,7000);
 function scanEye(){eye.classList.add("scan");setTimeout(()=>eye.classList.remove("scan"),700);setTimeout(scanEye,9000+Math.random()*9000)}
 if(!reduced)setTimeout(scanEye,5000);
 </script>
