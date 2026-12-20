@@ -51,7 +51,16 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 const typed=document.getElementById("typed");
 const visitorCounter=document.getElementById("visitorCounter");
 const visitorCount=document.getElementById("visitorCount");
-fetch("https://countapi.mileshilliard.com/api/v1/hit/vorbye-de-homepage-visits",{cache:"no-store"})
+const counterBase="https://countapi.mileshilliard.com/api/v1";
+const counterKey="vorbye-de-homepage-visits";
+const cooldown=24*60*60*1000;
+let countUrl=counterBase+"/hit/"+counterKey;
+try{
+ const lastVisit=Number(localStorage.getItem("vorbye_counter_last_visit")||0);
+ if(lastVisit && Date.now()-lastVisit<cooldown) countUrl=counterBase+"/get/"+counterKey;
+ else localStorage.setItem("vorbye_counter_last_visit",String(Date.now()));
+}catch(error){console.warn("24h visitor cooldown unavailable:",error)}
+fetch(countUrl,{cache:"no-store"})
  .then(response=>{if(!response.ok)throw new Error("Counter unavailable");return response.json()})
  .then(data=>{const total=Number(data.value);if(!Number.isFinite(total))throw new Error("Invalid counter response");visitorCount.textContent=total.toLocaleString("de-DE")})
  .catch(error=>{console.error("Visitor counter:",error);visitorCount.textContent="OFFLINE";visitorCounter.classList.add("offline")});
