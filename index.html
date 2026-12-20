@@ -21,6 +21,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor.gaze .pupil{transition:transform .18s ease}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
 .terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+#brandLogo{display:block;width:min(620px,calc(100vw - 56px));height:auto;margin-bottom:2px;filter:drop-shadow(0 0 12px #c58aff25)}
 #details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#c58aff;opacity:.62;text-shadow:0 0 7px #c58aff66}
 #clock{font-variant-numeric:tabular-nums}
 #secretMessage{min-height:13px;opacity:0;transition:opacity .6s ease;color:#c58aff}
@@ -67,7 +68,7 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </svg>
 </div>
 <div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
-<div id="distantFigure" aria-hidden="true"></div><main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
+<div id="distantFigure" aria-hidden="true"></div><main><div class="terminal-wrap"><img id="brandLogo" src="/vorbye-logo.svg" alt="VORBYE"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
 <script>
 const typed=document.getElementById("typed");
 const bootScreen=document.getElementById("bootScreen");
