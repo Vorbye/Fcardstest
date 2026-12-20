@@ -17,10 +17,17 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor svg{width:100%;height:100%;overflow:visible}
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
-main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}\n.terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
+.terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
 .screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;display:grid;place-items:center}
 .screen:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:5;pointer-events:none}
-#terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;white-space:nowrap;position:relative;z-index:1}\n#visitorCounter{display:flex;align-items:center;gap:10px;min-height:20px;color:#72ff8b;font:12px/1.2 "Courier New",monospace;letter-spacing:.16em;text-shadow:0 0 8px #72ff8b88;opacity:.82}\n#visitorCounter .status-dot{width:6px;height:6px;border-radius:50%;background:#72ff8b;box-shadow:0 0 8px #72ff8b;animation:counterPulse 1.8s ease-in-out infinite}\n#visitorCount{font-weight:700;letter-spacing:.12em}\n#visitorCounter.offline{color:#5d8064;text-shadow:none}\n#visitorCounter.offline .status-dot{background:#5d8064;box-shadow:none;animation:none}\n@keyframes counterPulse{0%,100%{opacity:1}50%{opacity:.35}}
+#terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;white-space:nowrap;position:relative;z-index:1}
+#visitorCounter{display:flex;align-items:center;gap:10px;min-height:20px;color:#72ff8b;font:12px/1.2 "Courier New",monospace;letter-spacing:.16em;text-shadow:0 0 8px #72ff8b88;opacity:.82}
+#visitorCounter .status-dot{width:6px;height:6px;border-radius:50%;background:#72ff8b;box-shadow:0 0 8px #72ff8b;animation:counterPulse 1.8s ease-in-out infinite}
+#visitorCount{font-weight:700;letter-spacing:.12em}
+#visitorCounter.offline{color:#5d8064;text-shadow:none}
+#visitorCounter.offline .status-dot{background:#5d8064;box-shadow:none;animation:none}
+@keyframes counterPulse{0%,100%{opacity:1}50%{opacity:.35}}
 #typed{display:inline-block}
 #cursor{display:inline-block;margin-left:.06em;animation:cursorBlink .85s steps(1,end) infinite;text-shadow:0 0 10px var(--green)}
 @keyframes cursorBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
@@ -41,7 +48,13 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </div>
 <main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div></div></main>
 <script>
-const typed=document.getElementById("typed");\nconst visitorCounter=document.getElementById("visitorCounter");\nconst visitorCount=document.getElementById("visitorCount");\nfetch("https://counterapi.com/api/vorbye.de/view/homepage",{cache:"no-store"})\n .then(response=>{if(!response.ok)throw new Error("Counter unavailable");return response.json()})\n .then(data=>{if(typeof data.value!=="number")throw new Error("Invalid counter response");visitorCount.textContent=data.value.toLocaleString("de-DE")})\n .catch(()=>{visitorCount.textContent="OFFLINE";visitorCounter.classList.add("offline")});
+const typed=document.getElementById("typed");
+const visitorCounter=document.getElementById("visitorCounter");
+const visitorCount=document.getElementById("visitorCount");
+fetch("https://counterapi.com/api/vorbye.de/view/homepage",{cache:"no-store"})
+ .then(response=>{if(!response.ok)throw new Error("Counter unavailable");return response.json()})
+ .then(data=>{if(typeof data.value!=="number")throw new Error("Invalid counter response");visitorCount.textContent=data.value.toLocaleString("de-DE")})
+ .catch(()=>{visitorCount.textContent="OFFLINE";visitorCounter.classList.add("offline")});
 const line=document.getElementById("terminalLine");
 const word="VORBYE";
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
