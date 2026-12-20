@@ -19,7 +19,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
 #eyeCursor .pupil{transition:transform .35s ease}
 #eyeCursor.gaze .pupil{transition:transform .18s ease}
-main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
+main{height:100%;width:100vw;display:grid;place-items:center;position:relative;z-index:1;padding:24px;margin-inline:calc((100% - 100vw)/2)}
 .terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
 #brandLogo{display:block;width:min(620px,calc(100vw - 56px));height:auto;margin-bottom:2px;filter:drop-shadow(0 0 12px #c58aff25)}
 #details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#c58aff;opacity:.62;text-shadow:0 0 7px #c58aff66}
