@@ -18,15 +18,17 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
-.screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08}
+.screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;display:grid;place-items:center}
 .screen:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:5;pointer-events:none}
-#glitch{position:absolute;inset:0;display:grid;place-items:center;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;opacity:0;transition:opacity .08s;white-space:nowrap}
-#glitch.active{opacity:1}
-#glitch span{display:inline-block}
-.flash{animation:distort .16s steps(2) 2}
+#terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;white-space:nowrap;position:relative;z-index:1}
+#typed{display:inline-block}
+#cursor{display:inline-block;margin-left:.06em;animation:cursorBlink .85s steps(1,end) infinite;text-shadow:0 0 10px var(--green)}
+@keyframes cursorBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+#terminalLine.glitch{animation:distort .15s steps(2) 2}
 @keyframes distort{0%{transform:translate(0);clip-path:inset(0)}25%{transform:translate(5px,-2px);clip-path:inset(15% 0 65%)}50%{transform:translate(-4px,1px);clip-path:inset(55% 0 20%)}75%{transform:translate(2px,0);clip-path:inset(30% 0 45%)}100%{transform:translate(0);clip-path:inset(0)}}
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
 @media(max-width:500px){.screen{height:230px;min-height:180px}}
+@media(prefers-reduced-motion:reduce){#cursor{animation:none}}
 </style>
 </head>
 <body>
@@ -37,26 +39,37 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 <g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
 </svg>
 </div>
-<main><div class="screen"><div id="glitch" aria-hidden="true"><span>VORBYE</span></div></div></main>
+<main><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div></main>
 <script>
-const display=document.getElementById("glitch");
-const words=["VORBYE","METIN2","VORBYE","METIN2"];
+const typed=document.getElementById("typed");
+const line=document.getElementById("terminalLine");
+const word="VORBYE";
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function burst(){
- display.textContent=words[Math.floor(Math.random()*words.length)];
- display.classList.add("active","flash");
- const duration=220+Math.random()*450;
- setTimeout(()=>{display.classList.remove("active","flash")},duration);
- if(Math.random()<.35){
-  setTimeout(()=>{
-   display.textContent=words[Math.floor(Math.random()*words.length)];
-   display.classList.add("active","flash");
-   setTimeout(()=>display.classList.remove("active","flash"),100+Math.random()*180);
-  },duration+100);
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function typeLoop(){
+ while(true){
+  typed.textContent="";
+  line.classList.remove("glitch");
+  await sleep(1700);
+  for(let i=0;i<word.length;i++){
+   typed.textContent+=word[i];
+   await sleep(reduced?0:170+Math.random()*90);
+  }
+  await sleep(2600);
+  if(!reduced && Math.random()<.65){
+   line.classList.add("glitch");
+   await sleep(320);
+   line.classList.remove("glitch");
+  }
+  await sleep(550);
+  for(let i=word.length;i>0;i--){
+   typed.textContent=word.slice(0,i-1);
+   await sleep(reduced?0:75);
+  }
+  await sleep(1000);
  }
- if(!reduced)setTimeout(burst,3500+Math.random()*6500);
 }
-setTimeout(burst,1800);
+typeLoop();
 const eye=document.getElementById("eyeCursor");
 document.addEventListener("mousemove",e=>{
  eye.style.left=e.clientX+"px";eye.style.top=e.clientY+"px";
