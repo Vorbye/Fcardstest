@@ -17,9 +17,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor svg{width:100%;height:100%;overflow:visible}
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
-#moonOrb{position:fixed;z-index:0;left:calc(50% - 360px);top:calc(50% - 210px);width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#f0d9ff 0,#c58aff 34%,#8d4fc2 68%,#542b78 100%);box-shadow:0 0 24px #c58aff66,0 0 75px #a855f733;opacity:.34;animation:moonFloat 9s ease-in-out infinite}
-#moonOrb:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;left:30px;top:-12px;background:var(--bg);box-shadow:-8px 8px 24px #08051066}
-@keyframes moonFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-22px)}}
 #eyeCursor .pupil{transition:transform .35s ease}
 #eyeCursor.gaze .pupil{transition:transform .18s ease}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
@@ -47,11 +44,17 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
 @media(max-width:500px){.screen{height:230px;min-height:180px}}
 @media(prefers-reduced-motion:reduce){#cursor{animation:none}}
-#bootScreen{position:fixed;inset:0;z-index:20;background:#080510;display:grid;place-items:center;padding:24px;color:var(--green);font:12px/2 "Courier New",monospace;letter-spacing:.14em;text-shadow:0 0 8px #c58aff;transition:opacity .7s ease,visibility .7s ease}
+#bootScreen{position:fixed;inset:0;z-index:20;background:#080510;display:grid;place-items:center;padding:24px;color:var(--purple);font:12px/2 "Courier New",monospace;letter-spacing:.14em;text-shadow:0 0 8px #c58aff;transition:opacity .7s ease,visibility .7s ease}
 #bootScreen.done{opacity:0;visibility:hidden;pointer-events:none}
 #bootText{white-space:pre-line;text-align:left;min-width:220px}
-#easterFlash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#080510;color:var(--green);font:900 clamp(24px,6vw,52px)/1.4 "Courier New",monospace;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px #c58aff,0 0 35px #a855f766;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
+#easterFlash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#080510;color:var(--purple);font:900 clamp(24px,6vw,52px)/1.4 "Courier New",monospace;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px #c58aff,0 0 35px #a855f766;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
 #easterFlash.active{opacity:1;visibility:visible}
+
+#distantFigure{position:fixed;z-index:0;left:18%;bottom:7%;width:76px;height:190px;opacity:0;pointer-events:none;filter:blur(1.5px);background:linear-gradient(90deg,transparent,#160d20 18%,#24112f 50%,#160d20 82%,transparent);clip-path:polygon(39% 0,61% 0,70% 8%,74% 19%,69% 29%,81% 38%,100% 100%,0 100%,19% 38%,31% 29%,26% 19%,30% 8%);}
+#distantFigure:before{content:"";position:absolute;left:23px;top:-2px;width:30px;height:38px;border-radius:48% 48% 44% 44%;background:#24112f;box-shadow:0 0 24px #a855f733}
+#distantFigure.appear{animation:figureAppear 2.8s ease-in-out forwards}
+@keyframes figureAppear{0%{opacity:0;transform:translateY(8px)}18%{opacity:.2}65%{opacity:.16}100%{opacity:0;transform:translateY(0)}}
+@media(max-width:600px){#distantFigure{left:7%;bottom:12%;transform:scale(.75);transform-origin:bottom left}}
 .screen{cursor:none}
 </style>
 </head>
@@ -64,7 +67,7 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </svg>
 </div>
 <div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
-<div id="moonOrb" aria-hidden="true"></div><main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
+<div id="distantFigure" aria-hidden="true"></div><main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
 <script>
 const typed=document.getElementById("typed");
 const bootScreen=document.getElementById("bootScreen");
@@ -93,7 +96,7 @@ const clock=document.getElementById("clock");
 const secretMessage=document.getElementById("secretMessage");
 function updateClock(){clock.textContent=new Date().toLocaleTimeString("de-DE",{hour12:false})}
 updateClock();setInterval(updateClock,1000);
-const messages=["SYSTEM ONLINE","SIGNAL STABLE","CONNECTION ESTABLISHED","WHO IS WATCHING?","YOU FOUND THE SIGNAL"];
+const messages=["SYSTEM ONLINE","SIGNAL STABLE","CONNECTION ESTABLISHED","WHO IS WATCHING?","YOU FOUND THE SIGNAL","IT SEES YOU","DON'T LOOK BEHIND YOU","SOMEONE WAS HERE","YOU ARE NOT ALONE","SIGNAL FROM UNKNOWN SOURCE","WE REMEMBER YOU"];
 function showSecretMessage(){
  const message=messages[Math.floor(Math.random()*messages.length)];
  secretMessage.classList.remove("visible");
@@ -102,6 +105,12 @@ function showSecretMessage(){
  setTimeout(showSecretMessage,26000+Math.random()*22000);
 }
 setTimeout(showSecretMessage,12000);
+const distantFigure=document.getElementById("distantFigure");
+function showDistantFigure(){
+ if(!reduced){distantFigure.classList.remove("appear");void distantFigure.offsetWidth;distantFigure.classList.add("appear");}
+ setTimeout(showDistantFigure,42000+Math.random()*48000);
+}
+setTimeout(showDistantFigure,18000+Math.random()*18000);
 const visitorCounter=document.getElementById("visitorCounter");
 const visitorCount=document.getElementById("visitorCount");
 const counterBase="https://countapi.mileshilliard.com/api/v1";
