@@ -20,9 +20,9 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1}
 .counter{display:flex;align-items:center;justify-content:center;min-width:190px;min-height:110px;padding:24px 38px;border:1px solid #245032;background:linear-gradient(145deg,#09120cdd,#060a07f5);box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;position:relative}
 .counter:before{content:"";position:absolute;inset:5px;border:1px solid #183321;pointer-events:none}
-.counter img{display:block;width:auto;height:48px;max-width:70vw;filter:drop-shadow(0 0 12px #72ff8b66)}
+#visitorCount{font: bold 42px/1 "Courier New",monospace;letter-spacing:3px;color:var(--green);text-shadow:0 0 8px #72ff8b99,0 0 24px #72ff8b55;min-width:3ch;text-align:center}
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
-@media(max-width:500px){.counter{min-width:150px;min-height:90px;padding:18px 26px}.counter img{height:38px}}
+@media(max-width:500px){.counter{min-width:150px;min-height:90px;padding:18px 26px}#visitorCount{font-size:34px}}
 </style>
 </head>
 <body>
@@ -34,10 +34,18 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </svg>
 </div>
 <main>
-<div class="counter">
-<img src="https://hits.sh/vorbye.de.svg?label=&view=total&style=flat-square&color=72ff8b&labelColor=050806" alt="Besucherzahl" referrerpolicy="no-referrer">
-</div>
+<div class="counter"><span id="visitorCount" aria-label="Besucherzahl">...</span></div>
 </main>
+<script>
+function renderCounter(data){
+ const el=document.getElementById("visitorCount");
+ if(data && Number.isFinite(Number(data.value))){
+  el.textContent=Number(data.value).toLocaleString("de-DE");
+  el.setAttribute("aria-label","Besucher: "+data.value);
+ }else{el.textContent="—";}
+}
+</script>
+<script async src="https://counterapi.com/api/vorbye.de/view/homepage?callback=renderCounter"></script>
 <script>
 const eye=document.getElementById("eyeCursor");
 document.addEventListener("mousemove",e=>{
