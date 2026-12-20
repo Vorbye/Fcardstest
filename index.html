@@ -7,7 +7,7 @@
 <title>It's Vorbye</title>
 <link rel="icon" type="image/svg+xml" href="/eye.svg">
 <style>
-:root{color-scheme:dark;--bg:#050806;--green:#72ff8b}
+:root{--bg:#050806;--green:#72ff8b}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
 body{background:var(--bg);overflow:hidden;cursor:none}
@@ -18,12 +18,15 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
-.matrix-window{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08}
-.matrix-window:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:2;pointer-events:none}
-canvas{display:block;width:100%;height:100%}
+.screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08}
+.screen:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:5;pointer-events:none}
+#glitch{position:absolute;inset:0;display:grid;place-items:center;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;opacity:0;transition:opacity .08s;white-space:nowrap}
+#glitch.active{opacity:1}
+#glitch span{display:inline-block}
+.flash{animation:distort .16s steps(2) 2}
+@keyframes distort{0%{transform:translate(0);clip-path:inset(0)}25%{transform:translate(5px,-2px);clip-path:inset(15% 0 65%)}50%{transform:translate(-4px,1px);clip-path:inset(55% 0 20%)}75%{transform:translate(2px,0);clip-path:inset(30% 0 45%)}100%{transform:translate(0);clip-path:inset(0)}}
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
-@media(max-width:500px){.matrix-window{height:230px;min-height:180px}}
-@media(prefers-reduced-motion:reduce){.matrix-window{opacity:.9}}
+@media(max-width:500px){.screen{height:230px;min-height:180px}}
 </style>
 </head>
 <body>
@@ -34,59 +37,26 @@ canvas{display:block;width:100%;height:100%}
 <g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
 </svg>
 </div>
-<main>
-<div class="matrix-window"><canvas id="matrix" aria-label="Grüner Matrix-Code mit VORBYE und METIN2"></canvas></div>
-</main>
+<main><div class="screen"><div id="glitch" aria-hidden="true"><span>VORBYE</span></div></div></main>
 <script>
-(() => {
- const canvas=document.getElementById("matrix");
- const ctx=canvas.getContext("2d");
- const chars="アイウエオカキクケコサシスセソタチツテトナニヌネノ012345789<>[]{}";
- const words=["VORBYE","METIN2"];
- let w=0,h=0,font=15,columns=[],raf=0,last=0;
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function makeDrop(x){
-  const special=Math.random()<.42;
-  const word=special?words[Math.floor(Math.random()*words.length)]: "";
-  const trail=Array.from({length:Math.floor(9+Math.random()*17)},()=>chars[Math.floor(Math.random()*chars.length)]);
-  if(word){
-   const at=Math.floor(Math.random()*(trail.length-word.length));
-   for(let i=0;i<word.length;i++)trail[at+i]=word[i];
-  }
-  return {x,y:Math.random()*-h/ font,speed:.35+Math.random()*1.25,trail,word};
+const display=document.getElementById("glitch");
+const words=["VORBYE","METIN2","VORBYE","METIN2"];
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(){
+ display.textContent=words[Math.floor(Math.random()*words.length)];
+ display.classList.add("active","flash");
+ const duration=220+Math.random()*450;
+ setTimeout(()=>{display.classList.remove("active","flash")},duration);
+ if(Math.random()<.35){
+  setTimeout(()=>{
+   display.textContent=words[Math.floor(Math.random()*words.length)];
+   display.classList.add("active","flash");
+   setTimeout(()=>display.classList.remove("active","flash"),100+Math.random()*180);
+  },duration+100);
  }
- function resize(){
-  const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
-  w=rect.width;h=rect.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);font=Math.max(12,Math.min(16,w/34));
-  const count=Math.ceil(w/font);columns=Array.from({length:count},(_,i)=>makeDrop(i*font));
-  ctx.fillStyle="#030704";ctx.fillRect(0,0,w,h);
- }
- function draw(t){
-  if(!w||!h)return;
-  ctx.fillStyle="rgba(3,7,4,0.12)";ctx.fillRect(0,0,w,h);
-  ctx.font="bold "+font+"px monospace";ctx.textAlign="center";ctx.textBaseline="top";
-  for(const drop of columns){
-   const head=Math.floor(drop.y);
-   for(let i=0;i<drop.trail.length;i++){
-    const row=head-i;if(row<0)continue;
-    const ch=drop.trail[i],alpha=Math.max(.08,1-i/drop.trail.length);
-    const isWord=drop.word&&drop.word.includes(ch);
-    ctx.globalAlpha=alpha*(isWord?.95:.82);
-    ctx.fillStyle=i===0?"#d8ffe0":(isWord?"#72ff8b":"#39c95a");
-    ctx.shadowColor="#39ff65";ctx.shadowBlur=i===0?10:4;
-    ctx.fillText(ch,drop.x,row*font);
-   }
-   drop.y+=drop.speed;
-   if((drop.y-drop.trail.length)>h/font)Object.assign(drop,makeDrop(drop.x));
-  }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;
-  if(!reduced)raf=requestAnimationFrame(draw);
- }
- resize();draw(0);
- if(!reduced)raf=requestAnimationFrame(draw);
- window.addEventListener("resize",()=>{cancelAnimationFrame(raf);resize();if(!reduced)raf=requestAnimationFrame(draw)});
-})();
+ if(!reduced)setTimeout(burst,3500+Math.random()*6500);
+}
+setTimeout(burst,1800);
 const eye=document.getElementById("eyeCursor");
 document.addEventListener("mousemove",e=>{
  eye.style.left=e.clientX+"px";eye.style.top=e.clientY+"px";
