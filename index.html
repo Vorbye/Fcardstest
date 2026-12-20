@@ -1,61 +1,109 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c">
-<title>VORBYE — Checkst du?</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050806">
+<title>VORBYE — Unknown Signal</title>
 <style>
-:root{--bg:#09090c;--fg:#f4f2f7;--muted:#9895a4;--pink:#ff3d9a;--cyan:#69f7e8;--line:#292631}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(#000,transparent 85%)}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{height:78px;border-bottom:1px solid #ffffff19;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.brand{font-size:25px;font-weight:1000;letter-spacing:-1.8px}.brand b{color:var(--pink)}.status{font-size:11px;letter-spacing:1.6px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 13px}
-.hero{text-align:center;padding:100px 0 84px;position:relative}.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #ff3d9a55;background:#ff3d9a12;border-radius:30px;color:#ff8bc1;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--pink);border-radius:50%;box-shadow:0 0 15px var(--pink)}
-h1{font-size:clamp(70px,14vw,156px);line-height:.82;letter-spacing:-.105em;margin:30px 0 26px;font-weight:1000}h1 span{color:var(--pink);text-shadow:0 0 50px #ff3d9a55}.tagline{font-size:clamp(18px,3vw,25px);font-weight:800;letter-spacing:-.7px}.desc{max-width:570px;margin:14px auto 0;color:var(--muted);line-height:1.7;font-size:15px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}button,.btn{border:0;border-radius:12px;padding:13px 18px;font:800 13px inherit;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center}button:hover,.btn:hover{transform:translateY(-3px)}.hot{background:var(--pink);color:#160811;box-shadow:0 8px 30px #ff3d9a35}.ghost{background:#ffffff0b;border:1px solid var(--line);color:var(--fg)}
-#randomLine{margin:24px auto 0;max-width:600px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:12px 16px;border:1px dashed #ffffff38;border-radius:12px;color:var(--cyan);font-weight:800;background:#ffffff06}
-.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff1b;background:#ffffff06;padding:14px 0;color:#d0ccd7;font-size:11px;font-weight:900;letter-spacing:2px}.ticker div{display:inline-block;min-width:200%;animation:move 30s linear infinite}.ticker i{color:var(--pink);font-style:normal;margin:0 25px}@keyframes move{to{transform:translateX(-50%)}}
-section.content{padding:75px 0}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2.5px;font-weight:900;text-transform:uppercase}.heading{font-size:clamp(30px,5vw,48px);letter-spacing:-2.5px;margin:8px 0 26px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 4;min-height:225px;padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#191720,#101015);position:relative;overflow:hidden}.card.wide{grid-column:span 7}.card.mid{grid-column:span 5}.card:after{content:"";position:absolute;width:130px;height:130px;right:-60px;top:-60px;border-radius:50%;background:var(--glow,var(--pink));filter:blur(65px);opacity:.2;pointer-events:none}.emoji{font-size:28px}.card h2{font-size:20px;margin:13px 0 7px;letter-spacing:-.5px}.card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}.card button{margin-top:17px;background:#ffffff0b;border:1px solid #ffffff24;color:var(--fg);padding:10px 13px;font-size:12px}.result{margin-top:12px;padding:12px;background:#09090d;border:1px dashed #ffffff30;border-radius:10px;min-height:44px;color:#ffe77a;font-size:13px;font-weight:800;display:flex;align-items:center}
-.manifesto{margin-top:55px;padding:30px;border:1px solid #ff3d9a42;border-radius:18px;background:linear-gradient(110deg,#ff3d9a12,#69f7e808);text-align:center}.manifesto strong{font-size:clamp(25px,5vw,42px);letter-spacing:-2px}.manifesto p{color:var(--muted);margin:10px 0 0}
-footer{padding:28px 0 42px;border-top:1px solid #ffffff1a;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--fg);color:#111;padding:12px 17px;border-radius:10px;font-weight:900;font-size:12px;z-index:5;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-body.glitch h1{animation:glitch .25s 3}@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(4px,-2px);text-shadow:-4px 0 var(--cyan)}50%{transform:translate(-3px,2px);text-shadow:4px 0 var(--pink)}75%{transform:translate(2px,1px)}100%{transform:translate(0)}}
-@media(max-width:720px){.hero{padding:76px 0 65px}.card,.card.wide,.card.mid{grid-column:span 12}.status{font-size:9px}.manifesto{padding:24px}}
+:root{--bg:#050806;--panel:#090f0b;--green:#72ff8b;--dim:#3c8050;--text:#c7e9ce;--muted:#68816e;--line:#173320}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Courier New",monospace;overflow-x:hidden;cursor:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#8cff9a 4px);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 30%,#000b 100%)}
+a,button{cursor:none}
+a{color:var(--green);text-decoration:none}
+a:hover{ text-shadow:0 0 12px var(--green)}
+#eyeCursor{position:fixed;z-index:20;left:0;top:0;width:38px;height:26px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 0 7px #72ff8b99)}
+#eyeCursor svg{width:100%;height:100%;overflow:visible}
+#eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
+#eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
+.wrap{width:min(980px,calc(100% - 38px));margin:auto}
+.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.logo{font-size:20px;font-weight:bold;letter-spacing:3px;color:var(--green);text-shadow:0 0 16px #72ff8b55}
+.status{display:flex;align-items:center;gap:9px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+main{min-height:calc(100vh - 130px);display:flex;align-items:center;padding:65px 0}
+.terminal{width:100%;border:1px solid #245032;background:linear-gradient(145deg,#09120cdd,#060a07f5);box-shadow:0 0 70px #1cff4c0a,inset 0 0 50px #1cff4c05;position:relative}
+.terminal:before{content:"";position:absolute;inset:5px;border:1px solid #183321;pointer-events:none}
+.bar{height:42px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:1.4px}
+.lights{display:flex;gap:6px}.lights span{width:6px;height:6px;border-radius:50%;background:#315c3c}
+.content{padding:clamp(24px,6vw,65px);position:relative}
+.kicker{color:var(--dim);font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(46px,10vw,100px);line-height:.95;letter-spacing:-5px;color:var(--green);text-shadow:0 0 28px #72ff8b35;margin:25px 0 12px}
+.sub{font-size:clamp(14px,2.2vw,18px);color:#a7c9ae;margin:0 0 38px}
+.prompt{color:var(--green);margin:8px 0}.prompt:before{content:"> ";color:var(--dim)}
+.response{color:var(--muted);margin:5px 0 25px;padding-left:17px}
+.cursor{display:inline-block;width:8px;height:17px;background:var(--green);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.command{display:flex;gap:12px;flex-wrap:wrap;margin-top:35px}
+button{background:transparent;color:var(--green);border:1px solid var(--dim);padding:11px 16px;font:inherit;font-size:12px;letter-spacing:1px;transition:.2s}
+button:hover{background:#72ff8b12;border-color:var(--green);box-shadow:0 0 20px #72ff8b18}
+#output{min-height:28px;color:var(--green);margin-top:22px;font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:55px;padding-top:20px;border-top:1px solid var(--line)}
+.meta div{color:var(--muted);font-size:10px;letter-spacing:1px}.meta strong{display:block;color:#a6d6ae;font-size:12px;font-weight:normal;margin-top:5px}
+footer{height:64px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#45614b;font-size:10px;letter-spacing:1px}
+@media(hover:none),(pointer:coarse){body,a,button{cursor:auto}#eyeCursor{display:none}}
+@media(max-width:600px){h1{letter-spacing:-3px}.meta{grid-template-columns:1fr;gap:10px}.content{padding:30px 22px}.top{font-size:9px}}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#">VOR<b>BYE</b>.</a><span class="status">✦ NICHT FÜR JEDEN GEMACHT</span></header>
-<main>
-<section class="hero wrap">
-<div class="pill"><span class="dot"></span> Du bist jetzt hier. Tja.</div>
-<h1>IT'S<br><span>VORBYE.</span></h1>
-<div class="tagline">Checkst du? Nein? Perfekt.</div>
-<p class="desc">Ein Ort ohne konkreten Zweck. Voller Quatsch, kleiner Überraschungen und Dingen, die vermutlich niemand gebraucht hat. Aber jetzt gibt's das hier.</p>
-<div class="actions"><button class="hot" onclick="randomChaos()">⚡ VORBYE starten</button><a class="btn ghost" href="#unfug">Was geht hier? ↓</a></div>
-<div id="randomLine">VORBYE-System online. Verstand offline.</div>
-</section>
-<div class="ticker"><div>VORBYE MODE <i>✳</i> CHECKST DU? <i>✳</i> NEIN? EGAL. <i>✳</i> ABSOLUT KEIN MEHRWERT <i>✳</i> 100% VORBYE <i>✳</i> VORBYE MODE <i>✳</i> CHECKST DU? <i>✳</i> NEIN? EGAL. <i>✳</i> ABSOLUT KEIN MEHRWERT <i>✳</i> 100% VORBYE <i>✳</i></div></div>
-<section class="content wrap" id="unfug">
-<div class="eyebrow">Das VORBYE-Universum</div><h2 class="heading">Was soll's. Klick dich durch.</h2>
-<div class="grid">
-<article class="card wide" style="--glow:#ff3d9a"><div class="emoji">🎲</div><h2>Schicksalsmaschine</h2><p>Du hast eine Frage. Wir haben keine Ahnung. Klingt nach einem Match.</p><button onclick="decide()">Entscheidung treffen</button><div class="result" id="decision">Dein Schicksal wartet auf einen Klick.</div></article>
-<article class="card mid" style="--glow:#69f7e8"><div class="emoji">🧠</div><h2>Wissen, das keiner braucht</h2><p>Dein Gehirn hat Speicherplatz. Wir verschwenden ihn.</p><button onclick="fact()">Gib mir Wissen</button><div class="result" id="fact">Bereit für unnötige Bildung.</div></article>
-<article class="card" style="--glow:#ffe77a"><div class="emoji">🔢</div><h2>Zufalls-Ding</h2><p>Eine Zahl. Keine Erklärung. Keine Verantwortung.</p><button onclick="number()">Zahl ausspucken</button><div class="result" id="number">???</div></article>
-<article class="card" style="--glow:#9c7cff"><div class="emoji">🗯️</div><h2>VORBYE-Weisheit</h2><p>Lebensratschläge von einer fragwürdigen Quelle.</p><button onclick="wisdom()">Erleuchte mich</button><div class="result" id="wisdom">Der Weg ist das Ziel. Angeblich.</div></article>
-<article class="card" style="--glow:#ff8b45"><div class="emoji">🚨</div><h2>Der Knopf</h2><p>Du solltest ihn nicht drücken. Mehr sagen wir nicht.</p><button onclick="buttonThing()">NICHT DRÜCKEN</button><div class="result" id="buttonThing">Sicherheitsstufe: fragwürdig</div></article>
+<div id="eyeCursor" aria-hidden="true">
+<svg viewBox="0 0 40 28" fill="none">
+<path d="M2 14C7 6.5 13 3 20 3s13 3.5 18 11c-5 7.5-11 11-18 11S7 21.5 2 14Z" stroke="#72ff8b" stroke-width="1.8"/>
+<circle cx="20" cy="14" r="7" stroke="#72ff8b" stroke-width="1.4"/>
+<g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
+</svg>
 </div>
-<div class="manifesto"><strong>VORBYE. CHECKST DU?</strong><p>Wenn nicht, bist du hier genau richtig.</p></div>
+<header class="top wrap"><a class="logo" href="#">VORBYE<span style="color:#426d4c">_</span></a><div class="status"><i></i> SIGNAL DETECTED</div></header>
+<main class="wrap">
+<section class="terminal">
+<div class="bar"><span>UNKNOWN_TERMINAL.exe</span><div class="lights"><span></span><span></span><span></span></div><span>SESSION: ???</span></div>
+<div class="content">
+<div class="kicker">[ INCOMING TRANSMISSION // SOURCE UNKNOWN ]</div>
+<h1>WHO'S<br>WATCHING?</h1>
+<p class="sub">Du bist nicht zufällig hier.</p>
+<div class="prompt">Verbindung hergestellt.</div>
+<div class="response">Identität des Besuchers: unbekannt.<br>Grund des Besuchs: nicht relevant.<br>Ausgang: derzeit nicht verfügbar.</div>
+<div class="prompt">VORBYE-System aktiv<span class="cursor"></span></div>
+<div class="command">
+<button onclick="transmit()">[ SIGNAL SENDEN ]</button>
+<button onclick="scan()">[ SYSTEM SCANNEN ]</button>
+<button onclick="disconnect()">[ VERBINDUNG TRENNEN ]</button>
+</div>
+<div id="output" aria-live="polite"></div>
+<div class="meta">
+<div>SERVER STATUS<strong>ONLINE // MAYBE</strong></div>
+<div>LOCATION<strong>NOT DISCLOSED</strong></div>
+<div>LAST VISITOR<strong>YOU. PROBABLY.</strong></div>
+</div>
+</div>
 </section>
 </main>
-<footer class="wrap"><span>© <span id="year"></span> VORBYE.DE</span><span>Mit Absicht ohne Sinn. ✦</span></footer><div class="toast" id="toast"></div>
+<footer class="wrap"><span>VORBYE.DE // EST. UNKNOWN</span><span>WE SEE YOU.</span></footer>
 <script>
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
-function randomChaos(){document.getElementById('randomLine').textContent=pick(["VORBYE sagt: Mach einfach.", "404: Sinn nicht gefunden.", "Du hast nichts gewonnen. Außer Erfahrung.", "Ein kleiner Schritt für dich. Gar keiner für die Menschheit.", "Bitte nicht nachdenken. Das macht alles schlimmer.", "Die Lage ist VORBYE."]);document.body.classList.remove('glitch');void document.body.offsetWidth;document.body.classList.add('glitch');toast("VORBYE-Modus aktiviert.");}
-function decide(){document.getElementById('decision').textContent=pick(["JA. Mach.", "Nein. Auf gar keinen Fall.", "Vielleicht. Frag einen Toaster.", "Wir sagen ja. Haftung ausgeschlossen.", "Heute nicht. Morgen eventuell.", "Münzwurf? Wir haben die Münze verloren."])}
-function fact(){document.getElementById('fact').textContent=pick(["Oktopusse haben drei Herzen.","Wombats machen würfelförmigen Kot.","Bananen sind botanisch Beeren.","Ein Tag auf der Venus dauert länger als ihr Jahr.","Haie gibt es länger als Bäume.","Honig ist bei richtiger Lagerung extrem lange haltbar."])}
-function number(){document.getElementById('number').textContent=Math.floor(Math.random()*999999)+1}
-function wisdom(){document.getElementById('wisdom').textContent=pick(["Wenn Plan A scheitert, hat das Alphabet noch 25 Buchstaben.","Vertraue dem Prozess. Außer es ist ein Drucker.","Wer zuletzt lacht, hat den Witz spät verstanden.","Manchmal bist du nicht verloren. Du bist nur woanders.","Lebe jeden Tag, als wäre es ein Dienstag."])}
-function buttonThing(){document.getElementById('buttonThing').textContent=pick(["🚨 Alarm! Fehlalarm. Weitergehen.","Du hast gedrückt. Und jetzt?","Die Welt ist exakt gleich geblieben.","Ein Praktikant wurde informiert. Er weiß von nichts.","VORBYE hat alles unter Kontrolle. Vermutlich."]);toast("Vorfall erfolgreich ignoriert.")}
-document.getElementById('year').textContent=new Date().getFullYear();
+const messages={
+transmit:["Signal gesendet. Keine Antwort.","...","Empfänger existiert möglicherweise nicht.","Deine Nachricht wurde erfolgreich ignoriert.","Ein Auge hat sich geöffnet."],
+scan:["Scan abgeschlossen. Nichts gefunden.","Unbekanntes Objekt erkannt. Es bist du.","Systemintegrität: fragwürdig.","Da ist etwas hinter dir. Spaß. Vielleicht."],
+disconnect:["Verbindung getrennt.","Verbindung konnte nicht getrennt werden.","Du bist noch hier.","Trennen fehlgeschlagen: Besucher hält Verbindung."]
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function show(t){document.getElementById("output").textContent="> "+t}
+function transmit(){show(pick(messages.transmit))}
+function scan(){show(pick(messages.scan))}
+function disconnect(){show(pick(messages.disconnect))}
+const eye=document.getElementById("eyeCursor");
+let blinkTimer;
+document.addEventListener("mousemove",e=>{
+ eye.style.left=e.clientX+"px";eye.style.top=e.clientY+"px";
+ const dx=(e.clientX-window.innerWidth/2)/window.innerWidth;
+ const dy=(e.clientY-window.innerHeight/2)/window.innerHeight;
+ eye.style.setProperty("--px",(dx*3.5)+"px");
+ eye.style.setProperty("--py",(dy*2.5)+"px");
+});
+function blinkEye(){eye.classList.add("blink");setTimeout(()=>eye.classList.remove("blink"),150);blinkTimer=setTimeout(blinkEye,2200+Math.random()*3800)}
+blinkTimer=setTimeout(blinkEye,2600);
 </script>
-</body></html>
+</body>
+</html>
