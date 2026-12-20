@@ -42,6 +42,12 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
 @media(max-width:500px){.screen{height:230px;min-height:180px}}
 @media(prefers-reduced-motion:reduce){#cursor{animation:none}}
+#bootScreen{position:fixed;inset:0;z-index:20;background:#030704;display:grid;place-items:center;padding:24px;color:var(--green);font:12px/2 "Courier New",monospace;letter-spacing:.14em;text-shadow:0 0 8px #72ff8b;transition:opacity .7s ease,visibility .7s ease}
+#bootScreen.done{opacity:0;visibility:hidden;pointer-events:none}
+#bootText{white-space:pre-line;text-align:left;min-width:220px}
+#easterFlash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#030704;color:var(--green);font:900 clamp(24px,6vw,52px)/1.4 "Courier New",monospace;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px #72ff8b,0 0 35px #39ff6566;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
+#easterFlash.active{opacity:1;visibility:visible}
+.screen{cursor:none}
 </style>
 </head>
 <body>
@@ -52,9 +58,32 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 <g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
 </svg>
 </div>
+<div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
 <main><div class="terminal-wrap"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
 <script>
 const typed=document.getElementById("typed");
+const bootScreen=document.getElementById("bootScreen");
+const bootText=document.getElementById("bootText");
+const bootLines=["INITIALIZING VORBYE...","LOADING CORE........ OK","ESTABLISHING SIGNAL.. OK","WELCOME."];
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(async function bootSequence(){
+ if(reducedMotion || sessionStorage.getItem("vorbye_boot_seen")){bootScreen.classList.add("done");return}
+ sessionStorage.setItem("vorbye_boot_seen","1");
+ for(const entry of bootLines){bootText.textContent+=entry+"\n";await new Promise(resolve=>setTimeout(resolve,entry==="WELCOME."?450:520))}
+ await new Promise(resolve=>setTimeout(resolve,450));bootScreen.classList.add("done");
+})();
+const easterFlash=document.getElementById("easterFlash");
+const screenPanel=document.querySelector(".screen");
+let eyeClicks=0,eyeClickTimer;
+screenPanel.addEventListener("click",()=>{
+ eyeClicks++;clearTimeout(eyeClickTimer);
+ eyeClickTimer=setTimeout(()=>eyeClicks=0,2200);
+ if(eyeClicks>=10){
+  eyeClicks=0;easterFlash.classList.add("active");
+  setTimeout(()=>easterFlash.classList.remove("active"),1900);
+ }
+});
+
 const clock=document.getElementById("clock");
 const secretMessage=document.getElementById("secretMessage");
 function updateClock(){clock.textContent=new Date().toLocaleTimeString("de-DE",{hour12:false})}
