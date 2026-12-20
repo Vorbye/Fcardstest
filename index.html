@@ -51,10 +51,10 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 const typed=document.getElementById("typed");
 const visitorCounter=document.getElementById("visitorCounter");
 const visitorCount=document.getElementById("visitorCount");
-fetch("https://counterapi.com/api/vorbye.de/view/homepage",{cache:"no-store"})
+fetch("https://countapi.mileshilliard.com/api/v1/hit/vorbye-de-homepage-visits",{cache:"no-store"})
  .then(response=>{if(!response.ok)throw new Error("Counter unavailable");return response.json()})
- .then(data=>{if(typeof data.value!=="number")throw new Error("Invalid counter response");visitorCount.textContent=data.value.toLocaleString("de-DE")})
- .catch(()=>{visitorCount.textContent="OFFLINE";visitorCounter.classList.add("offline")});
+ .then(data=>{const total=Number(data.value);if(!Number.isFinite(total))throw new Error("Invalid counter response");visitorCount.textContent=total.toLocaleString("de-DE")})
+ .catch(error=>{console.error("Visitor counter:",error);visitorCount.textContent="OFFLINE";visitorCounter.classList.add("offline")});
 const line=document.getElementById("terminalLine");
 const word="VORBYE";
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
