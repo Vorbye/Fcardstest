@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050806">
+<meta name="theme-color" content="#080510">
 <title>It's Vorbye</title>
 <link rel="icon" type="image/svg+xml" href="/eye.svg">
 <style>
-:root{--bg:#050806;--green:#72ff8b}
+:root{--bg:#080510;--purple:#c58aff}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
 body{background:var(--bg);overflow:hidden;cursor:none}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#8cff9a 4px);mix-blend-mode:screen}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#d6a0ff 4px);mix-blend-mode:screen}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 20%,#000b 100%)}
-#eyeCursor{position:fixed;z-index:10;left:0;top:0;width:38px;height:26px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 0 7px #72ff8b99)}
+#eyeCursor{position:fixed;z-index:10;left:0;top:0;width:38px;height:26px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 0 7px #c58aff99)}
 #eyeCursor svg{width:100%;height:100%;overflow:visible}
 #eyeCursor .pupil{transform:translate(var(--px,0px),var(--py,0px))}
 #eyeCursor.blink{transform:translate(-50%,-50%) scaleY(.12)}
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1;padding:24px}
 .terminal-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
-#details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#72ff8b;opacity:.62;text-shadow:0 0 7px #72ff8b66}
+#details{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:42px;font:11px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#c58aff;opacity:.62;text-shadow:0 0 7px #c58aff66}
 #clock{font-variant-numeric:tabular-nums}
-#secretMessage{min-height:13px;opacity:0;transition:opacity .6s ease;color:#72ff8b}
+#secretMessage{min-height:13px;opacity:0;transition:opacity .6s ease;color:#c58aff}
 #secretMessage.visible{opacity:.85}
 #eyeCursor.scan svg{animation:eyeScan .65s ease-out}
-@keyframes eyeScan{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(2.4) drop-shadow(0 0 8px #72ff8b);transform:scale(1.18)}100%{filter:brightness(1);transform:scale(1)}}
-.screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #245032;background:#030704;box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;display:grid;place-items:center}
-.screen:before{content:"";position:absolute;inset:5px;border:1px solid #183321;z-index:5;pointer-events:none}
-#terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--green);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #72ff8b,0 0 28px #39ff6566;white-space:nowrap;position:relative;z-index:1}
-#visitorCounter{display:flex;align-items:center;gap:10px;min-height:20px;color:#72ff8b;font:12px/1.2 "Courier New",monospace;letter-spacing:.16em;text-shadow:0 0 8px #72ff8b88;opacity:.82}
-#visitorCounter .status-dot{width:6px;height:6px;border-radius:50%;background:#72ff8b;box-shadow:0 0 8px #72ff8b;animation:counterPulse 1.8s ease-in-out infinite}
+@keyframes eyeScan{0%{filter:brightness(1);transform:scale(1)}35%{filter:brightness(2.4) drop-shadow(0 0 8px #c58aff);transform:scale(1.18)}100%{filter:brightness(1);transform:scale(1)}}
+.screen{width:min(560px,calc(100vw - 48px));height:min(310px,55vh);min-height:190px;position:relative;overflow:hidden;border:1px solid #563078;background:#080510;box-shadow:0 0 70px #a855f712,inset 0 0 50px #a855f708;display:grid;place-items:center}
+.screen:before{content:"";position:absolute;inset:5px;border:1px solid #39204d;z-index:5;pointer-events:none}
+#terminalLine{display:flex;align-items:center;justify-content:center;min-height:1.2em;color:var(--purple);font:900 clamp(28px,7vw,58px)/1 "Courier New",monospace;letter-spacing:.12em;text-shadow:0 0 9px #c58aff,0 0 28px #a855f766;white-space:nowrap;position:relative;z-index:1}
+#visitorCounter{display:flex;align-items:center;gap:10px;min-height:20px;color:#c58aff;font:12px/1.2 "Courier New",monospace;letter-spacing:.16em;text-shadow:0 0 8px #c58aff88;opacity:.82}
+#visitorCounter .status-dot{width:6px;height:6px;border-radius:50%;background:#c58aff;box-shadow:0 0 8px #c58aff;animation:counterPulse 1.8s ease-in-out infinite}
 #visitorCount{font-weight:700;letter-spacing:.12em}
-#visitorCounter.offline{color:#5d8064;text-shadow:none}
-#visitorCounter.offline .status-dot{background:#5d8064;box-shadow:none;animation:none}
+#visitorCounter.offline{color:#795b91;text-shadow:none}
+#visitorCounter.offline .status-dot{background:#795b91;box-shadow:none;animation:none}
 @keyframes counterPulse{0%,100%{opacity:1}50%{opacity:.35}}
 #typed{display:inline-block}
 #cursor{display:inline-block;margin-left:.06em;animation:cursorBlink .85s steps(1,end) infinite;text-shadow:0 0 10px var(--green)}
@@ -42,10 +42,10 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
 @media(max-width:500px){.screen{height:230px;min-height:180px}}
 @media(prefers-reduced-motion:reduce){#cursor{animation:none}}
-#bootScreen{position:fixed;inset:0;z-index:20;background:#030704;display:grid;place-items:center;padding:24px;color:var(--green);font:12px/2 "Courier New",monospace;letter-spacing:.14em;text-shadow:0 0 8px #72ff8b;transition:opacity .7s ease,visibility .7s ease}
+#bootScreen{position:fixed;inset:0;z-index:20;background:#080510;display:grid;place-items:center;padding:24px;color:var(--green);font:12px/2 "Courier New",monospace;letter-spacing:.14em;text-shadow:0 0 8px #c58aff;transition:opacity .7s ease,visibility .7s ease}
 #bootScreen.done{opacity:0;visibility:hidden;pointer-events:none}
 #bootText{white-space:pre-line;text-align:left;min-width:220px}
-#easterFlash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#030704;color:var(--green);font:900 clamp(24px,6vw,52px)/1.4 "Courier New",monospace;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px #72ff8b,0 0 35px #39ff6566;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
+#easterFlash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#080510;color:var(--green);font:900 clamp(24px,6vw,52px)/1.4 "Courier New",monospace;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px #c58aff,0 0 35px #a855f766;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease}
 #easterFlash.active{opacity:1;visibility:visible}
 .screen{cursor:none}
 </style>
@@ -53,9 +53,9 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 <body>
 <div id="eyeCursor" aria-hidden="true">
 <svg viewBox="0 0 40 28" fill="none">
-<path d="M2 14C7 6.5 13 3 20 3s13 3.5 18 11c-5 7.5-11 11-18 11S7 21.5 2 14Z" stroke="#72ff8b" stroke-width="1.8"/>
-<circle cx="20" cy="14" r="7" stroke="#72ff8b" stroke-width="1.4"/>
-<g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#72ff8b"/><circle cx="21.2" cy="12.8" r="1" fill="#061008"/></g>
+<path d="M2 14C7 6.5 13 3 20 3s13 3.5 18 11c-5 7.5-11 11-18 11S7 21.5 2 14Z" stroke="#c58aff" stroke-width="1.8"/>
+<circle cx="20" cy="14" r="7" stroke="#c58aff" stroke-width="1.4"/>
+<g class="pupil"><circle cx="20" cy="14" r="3.6" fill="#c58aff"/><circle cx="21.2" cy="12.8" r="1" fill="#10091a"/></g>
 </svg>
 </div>
 <div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
