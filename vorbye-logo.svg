@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+<title id="title">VORBYE</title><desc id="desc">Minimalist purple VORBYE wordmark with an eye replacing the O.</desc>
+<defs><linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ead8ff"/><stop offset=".48" stop-color="#c58aff"/><stop offset="1" stop-color="#9d55df"/></linearGradient><filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="url(#violet)" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+<path d="M75 48 L145 172 L215 48" stroke-width="5"/>
+<path d="M270 110 C320 53 375 53 425 110 C375 167 320 167 270 110Z" stroke-width="4"/>
+<path d="M347 77 C330 94 330 126 347 143 C364 126 364 94 347 77Z" fill="#c58aff" stroke-width="2"/>
+<path d="M347 91 L347 129" stroke="#12091c" stroke-width="4"/>
+<path d="M485 48 V172 M485 48 H555 C604 48 604 102 555 102 H485 M535 102 L610 172" stroke-width="5"/>
+<path d="M660 48 V172 M660 48 H730 C780 48 780 102 730 102 H660 M660 102 H735 C785 102 785 172 735 172 H660" stroke-width="5"/>
+<path d="M830 48 L900 112 L970 48 M900 112 V172" stroke-width="5"/>
+<path d="M1030 48 V172 M1030 48 H1130 M1030 110 H1115 M1030 172 H1130" stroke-width="5"/>
+<path d="M18 110 H58 M1142 110 H1182" stroke-width="1.5" opacity=".7"/>
+</g></svg>
