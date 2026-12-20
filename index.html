@@ -20,7 +20,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;backg
 main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-index:1}
 .counter{display:flex;align-items:center;justify-content:center;min-width:190px;min-height:110px;padding:24px 38px;border:1px solid #245032;background:linear-gradient(145deg,#09120cdd,#060a07f5);box-shadow:0 0 70px #1cff4c12,inset 0 0 50px #1cff4c08;position:relative}
 .counter:before{content:"";position:absolute;inset:5px;border:1px solid #183321;pointer-events:none}
-#visitorCount{font: bold 42px/1 "Courier New",monospace;letter-spacing:3px;color:var(--green);text-shadow:0 0 8px #72ff8b99,0 0 24px #72ff8b55;min-width:3ch;text-align:center}
+#visitorCount{display:block;width:auto;height:48px;max-width:70vw;filter:drop-shadow(0 0 12px #72ff8b66)}
 @media(hover:none),(pointer:coarse){body{cursor:auto}#eyeCursor{display:none}}
 @media(max-width:500px){.counter{min-width:150px;min-height:90px;padding:18px 26px}#visitorCount{font-size:34px}}
 </style>
@@ -34,7 +34,7 @@ main{height:100%;width:100%;display:grid;place-items:center;position:relative;z-
 </svg>
 </div>
 <main>
-<div class="counter"><span id="visitorCount" aria-label="Besucherzahl">...</span></div>
+<div class="counter"><img id="visitorCount" src="https://hits.sh/vorbye.de.svg?label=&amp;view=total&amp;style=flat-square&amp;color=72ff8b&amp;labelColor=050806" alt="Besucherzahl"></div>
 </main>
 <script>
 function renderCounter(data){
