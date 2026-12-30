@@ -57,6 +57,8 @@ main{height:100%;width:100vw;display:grid;place-items:center;position:relative;z
 @keyframes figureAppear{0%{opacity:0;transform:translateY(8px)}18%{opacity:.2}65%{opacity:.16}100%{opacity:0;transform:translateY(0)}}
 @media(max-width:600px){#distantFigure{left:7%;bottom:12%;transform:scale(.75);transform-origin:bottom left}}
 .screen{cursor:none}
+
+#vaultGate{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:22px;background:#05030bef;backdrop-filter:blur(12px);cursor:auto}#vaultGate.open{display:grid}#vaultCard{width:min(390px,100%);border:1px solid #70458d;background:#100b1b;padding:28px;box-shadow:0 0 70px #a855f733;text-align:center;font-family:"Courier New",monospace;color:#c58aff}#vaultCard h2{font-size:17px;letter-spacing:.18em;margin:0 0 10px}#vaultCard p{font-size:10px;letter-spacing:.12em;color:#9a83ad;line-height:1.7}#vaultCode{width:100%;margin:12px 0;background:#080510;border:1px solid #563078;color:#f4ddff;padding:13px;text-align:center;letter-spacing:.4em;font:18px "Courier New",monospace;outline:none}#vaultCode:focus{border-color:#c58aff;box-shadow:0 0 18px #c58aff33}#vaultSubmit,#vaultClose{border:1px solid #70458d;background:#1a1025;color:#d9b8ff;padding:10px 14px;font:11px "Courier New",monospace;letter-spacing:.12em;cursor:pointer;margin:4px}#vaultError{min-height:16px;color:#ff83c8;font-size:11px}
 </style>
 </head>
 <body>
@@ -69,6 +71,7 @@ main{height:100%;width:100vw;display:grid;place-items:center;position:relative;z
 </div>
 <div id="bootScreen" aria-hidden="true"><div id="bootText"></div></div><div id="easterFlash" aria-live="polite">EYE CONTACT<br>ESTABLISHED</div>
 <div id="distantFigure" aria-hidden="true"></div><main><div class="terminal-wrap"><img id="brandLogo" src="/vorbye-logo.svg" alt="VORBYE"><div class="screen"><div id="terminalLine"><span id="typed"></span><span id="cursor">_</span></div></div><div id="visitorCounter" aria-live="polite"><span class="status-dot"></span><span>VISITORS //</span><span id="visitorCount">CONNECTING...</span></div><div id="details"><div id="clock">--:--:--</div><div id="secretMessage" aria-live="polite"></div></div></div></main>
+<div id="vaultGate" role="dialog" aria-modal="true" aria-labelledby="vaultTitle"><form id="vaultCard"><h2 id="vaultTitle">RESTRICTED ACCESS</h2><p>NUMERIC AUTHORIZATION REQUIRED<br>UNAUTHORIZED INPUT WILL BE LOGGED</p><input id="vaultCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="Sechsstelliger Zahlencode"><div><button id="vaultSubmit" type="submit">UNLOCK ↵</button><button id="vaultClose" type="button">ABORT</button></div><div id="vaultError" aria-live="polite"></div></form></div>
 <script>
 const typed=document.getElementById("typed");
 const bootScreen=document.getElementById("bootScreen");
@@ -155,6 +158,12 @@ async function typeLoop(){
  }
 }
 typeLoop();
+// Hidden numeric access: click the VORBYE logo seven times quickly.
+const vaultGate=document.getElementById("vaultGate"),vaultCode=document.getElementById("vaultCode"),vaultError=document.getElementById("vaultError");let logoTaps=0,logoTapTimer;
+document.getElementById("brandLogo").addEventListener("click",()=>{logoTaps++;clearTimeout(logoTapTimer);logoTapTimer=setTimeout(()=>logoTaps=0,3200);if(logoTaps>=7){logoTaps=0;vaultGate.classList.add("open");vaultCode.value="";vaultError.textContent="";setTimeout(()=>vaultCode.focus(),80)}});
+document.getElementById("vaultClose").addEventListener("click",()=>vaultGate.classList.remove("open"));vaultGate.addEventListener("click",e=>{if(e.target===vaultGate)vaultGate.classList.remove("open")});
+document.getElementById("vaultCard").addEventListener("submit",e=>{e.preventDefault();if(vaultCode.value==="271904"){vaultError.textContent="ACCESS GRANTED";setTimeout(()=>location.href="/Test/",450)}else{vaultError.textContent="ACCESS DENIED // TRY AGAIN";vaultCode.value="";vaultCode.focus()}});document.addEventListener("keydown",e=>{if(e.key==="Escape")vaultGate.classList.remove("open")});
+
 const eye=document.getElementById("eyeCursor");
 let gazeUntil=0;
 document.addEventListener("mousemove",e=>{
