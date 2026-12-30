@@ -135,26 +135,42 @@ const word="VORBYE";
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function typeLoop(){
- while(true){
+ const secretCode="271904";
+ let wordRuns=0;
+ async function typeText(value){
   typed.textContent="";
-  line.classList.remove("glitch");
-  await sleep(1700);
-  for(let i=0;i<word.length;i++){
-   typed.textContent+=word[i];
-   await sleep(reduced?0:170+Math.random()*90);
+  for(let i=0;i<value.length;i++){
+   typed.textContent+=value[i];
+   await sleep(reduced?0:125+Math.random()*155);
   }
-  await sleep(2600);
-  if(!reduced && Math.random()<.65){
+ }
+ async function eraseText(value){
+  for(let i=value.length;i>0;i--){
+   typed.textContent=value.slice(0,i-1);
+   await sleep(reduced?0:55+Math.random()*55);
+  }
+ }
+ while(true){
+  line.classList.remove("glitch");
+  await sleep(900+Math.random()*1900);
+  await typeText(word);
+  wordRuns++;
+  await sleep(900+Math.random()*1500);
+  if(!reduced && Math.random()<.22){
    line.classList.add("glitch");
-   await sleep(320);
+   await sleep(260);
    line.classList.remove("glitch");
   }
-  await sleep(550);
-  for(let i=word.length;i>0;i--){
-   typed.textContent=word.slice(0,i-1);
-   await sleep(reduced?0:75);
+  await eraseText(word);
+  await sleep(250+Math.random()*650);
+  if(wordRuns>=10){
+   await sleep(650+Math.random()*1400);
+   await typeText(secretCode);
+   await sleep(1800+Math.random()*1800);
+   await eraseText(secretCode);
+   wordRuns=0;
+   await sleep(1400+Math.random()*2200);
   }
-  await sleep(1000);
  }
 }
 typeLoop();
